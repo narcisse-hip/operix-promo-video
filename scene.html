@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=540, initial-scale=1.0" />
+<title>Operix — Motion Design Promo 9:16</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :root {
+    --forest: #032B22;
+    --forest-mid: #064235;
+    --lime: #C3FA6B;
+    --obsidian: #050507;
+    --surface: #F6F9F7;
+    --ink: #0B1915;
+    --muted: #526660;
+    --danger: #FF4D4F;
+  }
+
+  html, body {
+    width: 540px;
+    height: 960px;
+    overflow: hidden;
+    background: var(--obsidian);
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #fff;
+  }
+
+  #stage {
+    position: relative;
+    width: 540px;
+    height: 960px;
+    overflow: hidden;
+    background: var(--obsidian);
+  }
+
+  /* Subtle top timeline progress bar */
+  #progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0%;
+    background: linear-gradient(90deg, #C3FA6B, #9CEB3F);
+    z-index: 999;
+    box-shadow: 0 0 12px rgba(195, 250, 107, 0.7);
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 540px;
+    height: 960px;
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* ==================== SCENE 1: HOOK / CHAOS ==================== */
+  #s1 {
+    background: radial-gradient(circle at 50% 35%, #1A0B0E 0%, #050507 68%);
+  }
+
+  .s1-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .s1-header {
+    position: absolute;
+    top: 165px;
+    left: 36px;
+    right: 36px;
+    text-align: center;
+  }
+
+  .eyebrow-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 77, 79, 0.14);
+    border: 1px solid rgba(255, 77, 79, 0.35);
+    color: #FF8A8C;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+
+  .s1-title {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+  }
+
+  .s1-title span {
+    color: var(--lime);
+  }
+
+  .chaos-stage {
+    position: absolute;
+    top: 380px;
+    left: 0;
+    right: 0;
+    height: 430px;
+  }
+
+  .chaos-pill {
+    position: absolute;
+    left: 50%;
+    width: 390px;
+    margin-left: -195px;
+    padding: 20px 24px;
+    border-radius: 20px;
+    background: rgba(24, 24, 28, 0.92);
+    border: 1px solid rgba(255, 77, 79, 0.38);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .chaos-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: rgba(255, 77, 79, 0.16);
+    color: #FF6B6D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .chaos-text h4 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 3px;
+  }
+
+  .chaos-text p {
+    font-size: 13.5px;
+    color: #9CA3AF;
+    font-weight: 500;
+  }
+
+  /* Implosion lime core */
+  #s1-core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 120px;
+    height: 120px;
+    margin: -60px 0 0 -60px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 80px rgba(195, 250, 107, 0.9);
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  /* ==================== SCENE 2: OPERIX REVEAL ==================== */
+  #s2 {
+    background: radial-gradient(circle at 50% 42%, #08493A 0%, #032B22 65%, #021C16 100%);
+  }
+
+  .s2-ring {
+    position: absolute;
+    left: 50%;
+    top: 43%;
+    width: 240px;
+    height: 240px;
+    margin: -120px 0 0 -120px;
+    border-radius: 50%;
+    border: 2px solid rgba(195, 250, 107, 0.45);
+    opacity: 0;
+  }
+
+  .s2-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 38px;
+    text-align: center;
+  }
+
+  #s2-badge {
+    width: 112px;
+    height: 112px;
+    border-radius: 30px;
+    background: #021F18;
+    border: 2px solid rgba(195, 250, 107, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(195, 250, 107, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+
+  #s2-logo-wrap {
+    margin-bottom: 26px;
+  }
+
+  #s2-logo-wrap img {
+    height: 68px;
+    width: auto;
+    display: block;
+  }
+
+  #s2-headline {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+  }
+
+  #s2-headline em {
+    font-style: normal;
+    color: var(--lime);
+  }
+
+  #s2-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 440px;
+  }
+
+  .s2-tag {
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: rgba(195, 250, 107, 0.12);
+    border: 1px solid rgba(195, 250, 107, 0.35);
+    color: var(--lime);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* ==================== SCENE 3: DESKTOP 3D DASHBOARD ==================== */
+  #s3 {
+    background: linear-gradient(180deg, #F4F9F6 0%, #FFFFFF 55%, #EFF6F2 100%);
+    color: var(--ink);
+  }
+
+  .s3-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(3, 43, 34, 0.08) 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+  }
+
+  .s3-header {
+    position: absolute;
+    top: 74px;
+    left: 34px;
+    right: 34px;
+    text-align: center;
+  }
+
+  .pill-forest {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--forest);
+    color: var(--lime);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .pill-forest .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lime);
+  }
+
+  .s3-title {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--forest);
+  }
+
+  .s3-device-wrap {
+    position: absolute;
+    top: 268px;
+    left: 24px;
+    right: 24px;
+    height: 360px;
+    perspective: 1100px;
+  }
+
+  .tablet-frame {
+    position: relative;
+    width: 100%;
+    height: 332px;
+    border-radius: 24px;
+    padding: 10px;
+    background: #0D1614;
+    box-shadow:
+      0 32px 64px rgba(3, 43, 34, 0.24),
+      0 0 0 2px rgba(255, 255, 255, 0.12) inset;
+    transform-style: preserve-3d;
+  }
+
+  .tablet-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+
+  .tablet-screen img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
+
+  #s3-img-finance {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  #s3-wipe-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--lime);
+    box-shadow: 0 0 16px var(--lime);
+    left: 100%;
+    opacity: 0;
+  }
+
+  .s3-cards {
+    position: absolute;
+    top: 648px;
+    left: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .s3-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(3, 43, 34, 0.1);
+    border-radius: 20px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 14px 32px rgba(3, 43, 34, 0.08);
+  }
+
+  .s3-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--lime);
+    color: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .s3-card h4 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--forest);
+    margin-bottom: 2px;
+  }
+
+  .s3-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* ==================== SCENE 4: MOBILE MOTION SHOWCASE ==================== */
+  #s4 {
+    background: radial-gradient(circle at 50% 58%, #094D3E 0%, #032B22 62%, #021B15 100%);
+  }
+
+  .s4-header {
+    position: absolute;
+    top: 62px;
+    left: 34px;
+    right: 34px;
+    text-align: center;
+  }
+
+  .pill-lime {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--forest);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .s4-title {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+  }
+
+  .s4-title span {
+    color: var(--lime);
+  }
+
+  .iphone-stage {
+    position: absolute;
+    top: 230px;
+    left: 50%;
+    margin-left: -138px;
+    width: 276px;
+    height: 560px;
+  }
+
+  .iphone-body {
+    position: relative;
+    width: 276px;
+    height: 560px;
+    border-radius: 46px;
+    padding: 10px;
+    background: linear-gradient(145deg, #3A4240 0%, #171C1B 45%, #2B3331 100%);
+    box-shadow:
+      0 34px 70px rgba(0, 0, 0, 0.55),
+      0 0 0 1.5px rgba(255, 255, 255, 0.22) inset,
+      0 0 50px rgba(195, 250, 107, 0.16);
+  }
+
+  .iphone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 37px;
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+
+  .iphone-island {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    margin-left: -38px;
+    width: 76px;
+    height: 22px;
+    border-radius: 999px;
+    background: #080A09;
+    z-index: 20;
+  }
+
+  #s4-mobile-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    display: block;
+    transform-origin: top center;
+  }
+
+  #s4-splash {
+    position: absolute;
+    inset: 0;
+    background: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 15;
+  }
+
+  .s4-float-pill {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--forest);
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
+    z-index: 30;
+    white-space: nowrap;
+  }
+
+  .s4-float-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--lime);
+    color: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ==================== SCENE 5: PRICING + 7-DAY FREE TRIAL ==================== */
+  #s5 {
+    background: linear-gradient(180deg, #F6FAF7 0%, #FFFFFF 100%);
+    color: var(--ink);
+  }
+
+  .s5-header {
+    position: absolute;
+    top: 66px;
+    left: 32px;
+    right: 32px;
+    text-align: center;
+  }
+
+  .s5-title {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--forest);
+  }
+
+  .s5-plans {
+    position: absolute;
+    top: 222px;
+    left: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .plan-card {
+    border-radius: 22px;
+    padding: 20px 24px;
+    background: #FFFFFF;
+    border: 1.5px solid rgba(3, 43, 34, 0.12);
+    box-shadow: 0 12px 28px rgba(3, 43, 34, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .plan-card.featured {
+    background: var(--forest);
+    color: #FFFFFF;
+    border: 2px solid var(--lime);
+    box-shadow: 0 22px 44px rgba(3, 43, 34, 0.25);
+    padding: 24px 24px;
+  }
+
+  .plan-left h3 {
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .plan-badge {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--forest);
+  }
+
+  .plan-left p {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .plan-card.featured .plan-left p {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .plan-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .plan-price {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--forest);
+  }
+
+  .plan-card.featured .plan-price {
+    color: var(--lime);
+  }
+
+  .plan-period {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .plan-card.featured .plan-period {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  #s5-trial {
+    position: absolute;
+    bottom: 92px;
+    left: 30px;
+    right: 30px;
+    padding: 22px 24px;
+    border-radius: 22px;
+    background: var(--lime);
+    color: var(--forest);
+    text-align: center;
+    box-shadow: 0 20px 44px rgba(195, 250, 107, 0.45);
+  }
+
+  #s5-trial strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+
+  #s5-trial span {
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0.85;
+  }
+
+  /* ==================== SCENE 6: FINAL CTA ==================== */
+  #s6 {
+    background: radial-gradient(circle at 50% 42%, #095242 0%, #032B22 60%, #021813 100%);
+  }
+
+  .s6-radar {
+    position: absolute;
+    left: 50%;
+    top: 38%;
+    width: 340px;
+    height: 340px;
+    margin: -170px 0 0 -170px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(195, 250, 107, 0.22);
+  }
+
+  .s6-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 36px;
+    text-align: center;
+  }
+
+  #s6-logo {
+    height: 76px;
+    width: auto;
+    margin-bottom: 30px;
+  }
+
+  #s6-title {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    margin-bottom: 18px;
+  }
+
+  #s6-title span {
+    color: var(--lime);
+  }
+
+  #s6-sub {
+    font-size: 17px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 38px;
+    line-height: 1.45;
+  }
+
+  #s6-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px 34px;
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--forest);
+    font-size: 19px;
+    font-weight: 800;
+    box-shadow: 0 18px 46px rgba(195, 250, 107, 0.4);
+    margin-bottom: 26px;
+  }
+
+  #s6-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="progress-bar"></div>
+
+  <!-- SCENE 1: HOOK / CHAOS (0.0 - 4.5s) -->
+  <section id="s1" class="scene">
+    <div class="s1-grid"></div>
+    <div class="s1-header" id="s1-header">
+      <div class="eyebrow-dark">E-commerçants &amp; Multi-boutiques</div>
+      <h1 class="s1-title">Plusieurs<br/>boutiques <span>?</span></h1>
+    </div>
+
+    <div class="chaos-stage">
+      <div class="chaos-pill" id="c1" style="top: 10px;">
+        <div class="chaos-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="chaos-text">
+          <h4>Tableurs dispersés</h4>
+          <p>Des chiffres partout, aucune vue globale</p>
+        </div>
+      </div>
+
+      <div class="chaos-pill" id="c2" style="top: 112px;">
+        <div class="chaos-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="chaos-text">
+          <h4>Dépenses &amp; pub floues</h4>
+          <p>Bénéfice net réel impossible à connaître</p>
+        </div>
+      </div>
+
+      <div class="chaos-pill" id="c3" style="top: 214px;">
+        <div class="chaos-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <div class="chaos-text">
+          <h4>Ruptures de stock</h4>
+          <p>Produits épuisés sans alerte à temps</p>
+        </div>
+      </div>
+
+      <div class="chaos-pill" id="c4" style="top: 316px;">
+        <div class="chaos-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="chaos-text">
+          <h4>Commandes COD manuelles</h4>
+          <p>Suivi livreurs et encaissements chronophages</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="s1-core"></div>
+  </section>
+
+  <!-- SCENE 2: OPERIX REVEAL (4.5 - 8.5s) -->
+  <section id="s2" class="scene">
+    <div class="s2-ring" id="s2-ring-1"></div>
+    <div class="s2-ring" id="s2-ring-2"></div>
+    <div class="s2-center">
+      <div id="s2-badge">
+        <svg width="68" height="68" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="28" fill="none" stroke="#C3FA6B" stroke-width="13"/>
+          <path d="M50 22 A28 28 0 0 1 78 50" fill="none" stroke="#021F18" stroke-width="5"/>
+          <circle cx="76" cy="24" r="9" fill="#C3FA6B"/>
+        </svg>
+      </div>
+      <div id="s2-logo-wrap">
+        <img src="assets/logo-dark.svg" alt="Operix" />
+      </div>
+      <h2 id="s2-headline">Pilotez la gestion de vos<br/>boutiques <em>e-commerce.</em></h2>
+      <div id="s2-tags">
+        <span class="s2-tag">Multi-boutiques</span>
+        <span class="s2-tag">Finances</span>
+        <span class="s2-tag">Stocks</span>
+        <span class="s2-tag">Commandes COD</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3: DESKTOP 3D DASHBOARD & FINANCES (8.5 - 14.2s) -->
+  <section id="s3" class="scene">
+    <div class="s3-dots"></div>
+    <div class="s3-header" id="s3-header">
+      <div class="pill-forest"><span class="dot"></span><span id="s3-eyebrow">TABLEAU DE BORD CONSOLIDÉ</span></div>
+      <h2 class="s3-title" id="s3-title">Vos vrais bénéfices,<br/>en un coup d'œil.</h2>
+    </div>
+
+    <div class="s3-device-wrap">
+      <div class="tablet-frame" id="s3-tablet">
+        <div class="tablet-screen">
+          <img id="s3-img-dash" src="assets/dashboard.png" alt="Dashboard Operix" />
+          <img id="s3-img-finance" src="assets/finance.png" alt="Finances Operix" />
+          <div id="s3-wipe-line"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s3-cards">
+      <div class="s3-card" id="s3-card-1">
+        <div class="s3-card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div>
+          <h4 id="s3-c1-title">Multi-boutiques &amp; Multi-devises</h4>
+          <p id="s3-c1-sub">Pilotez chaque boutique ou la vue globale</p>
+        </div>
+      </div>
+      <div class="s3-card" id="s3-card-2">
+        <div class="s3-card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+        </div>
+        <div>
+          <h4 id="s3-c2-title">Compte de résultat &amp; Bénéfice net</h4>
+          <p id="s3-c2-sub">Ventes, pub, livraisons et marges en direct</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: MOBILE MOTION SHOWCASE (14.2 - 19.8s) -->
+  <section id="s4" class="scene">
+    <div class="s4-header" id="s4-header">
+      <div class="pill-lime">Disponible sur mobile</div>
+      <h2 class="s4-title">Gérez vos boutiques,<br/><span>même en déplacement.</span></h2>
+    </div>
+
+    <div class="iphone-stage" id="s4-iphone">
+      <div class="iphone-body">
+        <div class="iphone-screen">
+          <div class="iphone-island"></div>
+          <img id="s4-mobile-img" src="assets/operix-mobile-full.png" alt="Operix Mobile" />
+          <div id="s4-splash">
+            <svg id="s4-splash-icon" width="84" height="84" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="28" fill="none" stroke="#C3FA6B" stroke-width="13"/>
+              <path d="M50 22 A28 28 0 0 1 78 50" fill="none" stroke="#032B22" stroke-width="5"/>
+              <circle cx="76" cy="24" r="9" fill="#C3FA6B"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s4-float-pill" id="s4-p1" style="top: 325px; left: 20px;">
+      <span class="s4-float-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+      </span>
+      Commandes Shopify COD
+    </div>
+
+    <div class="s4-float-pill" id="s4-p2" style="top: 485px; right: 18px;">
+      <span class="s4-float-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </span>
+      Transfert WhatsApp 1 clic
+    </div>
+
+    <div class="s4-float-pill" id="s4-p3" style="top: 660px; left: 24px;">
+      <span class="s4-float-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </span>
+      Alertes rupture de stock
+    </div>
+  </section>
+
+  <!-- SCENE 5: PRICING + 7-DAY FREE TRIAL (19.8 - 24.5s) -->
+  <section id="s5" class="scene">
+    <div class="s5-header" id="s5-header">
+      <div class="pill-forest"><span class="dot"></span>TARIFS TRANSPARENTS</div>
+      <h2 class="s5-title">Choisissez votre<br/>formule Operix.</h2>
+    </div>
+
+    <div class="s5-plans">
+      <div class="plan-card" id="plan-1">
+        <div class="plan-left">
+          <h3>Starter</h3>
+          <p>1 boutique · Ventes, Stocks &amp; COD</p>
+        </div>
+        <div class="plan-right">
+          <div class="plan-price">5 000 <span style="font-size:14px;">FCFA</span></div>
+          <div class="plan-period">/ mois</div>
+        </div>
+      </div>
+
+      <div class="plan-card featured" id="plan-2">
+        <div class="plan-left">
+          <h3>Business <span class="plan-badge">Recommandé</span></h3>
+          <p>3 boutiques · Multi-devises &amp; Équipe</p>
+        </div>
+        <div class="plan-right">
+          <div class="plan-price">10 000 <span style="font-size:14px;">FCFA</span></div>
+          <div class="plan-period">/ mois</div>
+        </div>
+      </div>
+
+      <div class="plan-card" id="plan-3">
+        <div class="plan-left">
+          <h3>Pro</h3>
+          <p>Boutiques illimitées · Support prioritaire</p>
+        </div>
+        <div class="plan-right">
+          <div class="plan-price">15 000 <span style="font-size:14px;">FCFA</span></div>
+          <div class="plan-period">/ mois</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s5-trial">
+      <strong>7 JOURS D'ESSAI GRATUIT</strong>
+      <span>Sur toutes les formules · Sans engagement</span>
+    </div>
+  </section>
+
+  <!-- SCENE 6: FINAL CTA (24.5 - 28.0s) -->
+  <section id="s6" class="scene">
+    <div class="s6-radar" id="s6-r1"></div>
+    <div class="s6-radar" id="s6-r2"></div>
+    <div class="s6-content">
+      <img id="s6-logo" src="assets/logo-dark.svg" alt="Operix" />
+      <h2 id="s6-title">Prenez le contrôle de<br/>votre <span>e-commerce.</span></h2>
+      <p id="s6-sub">Testez Operix gratuitement pendant 7 jours<br/>et centralisez toutes vos boutiques.</p>
+      <div id="s6-cta">
+        Créer mon compte gratuit
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </div>
+      <div id="s6-wa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.49.22.57.34.07.12.07.72-.17 1.4z"/></svg>
+        WhatsApp : +228 96 72 90 69
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const TOTAL_DURATION = 28.0;
+
+  // Easing utilities
+  const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+  const prog = (t, t0, t1) => clamp((t - t0) / (t1 - t0));
+  const easeOutExpo = x => x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+  const easeInExpo = x => x === 0 ? 0 : Math.pow(2, 10 * x - 10);
+  const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+  const easeInOutCubic = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const easeOutBack = x => {
+    const c1 = 1.70158;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  };
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  const $ = id => document.getElementById(id);
+
+  window.renderFrame = function(t) {
+    // Top progress bar
+    $('progress-bar').style.width = `${clamp(t / TOTAL_DURATION) * 100}%`;
+
+    // ==================== SCENE 1 (0.0 -> 4.5s) ====================
+    const s1 = $('s1');
+    if (t < 4.7) {
+      s1.style.opacity = t < 4.35 ? 1 : 1 - prog(t, 4.35, 4.65);
+
+      const hIn = easeOutExpo(prog(t, 0.1, 0.95));
+      const hOut = easeInExpo(prog(t, 3.85, 4.35));
+      $('s1-header').style.opacity = hIn * (1 - hOut);
+      $('s1-header').style.transform = `translateY(${lerp(36, 0, hIn) - hOut * 40}px) scale(${1 - hOut * 0.12})`;
+
+      const pills = [
+        { id: 'c1', start: 0.85, rot: -1.6, dx: -12 },
+        { id: 'c2', start: 1.35, rot: 1.4,  dx: 12 },
+        { id: 'c3', start: 1.85, rot: -1.2, dx: -10 },
+        { id: 'c4', start: 2.35, rot: 1.5,  dx: 10 },
+      ];
+      const collapse = easeInExpo(prog(t, 3.75, 4.35));
+
+      pills.forEach((p, idx) => {
+        const el = $(p.id);
+        const pIn = easeOutBack(prog(t, p.start, p.start + 0.55));
+        const shake = t > 3.1 && t < 3.9 ? Math.sin(t * 42 + idx * 2) * 3.5 : 0;
+        const yFrom = lerp(60, 0, pIn);
+        const yCollapse = lerp(0, (1.5 - idx) * 95, collapse);
+        const scale = lerp(0.82, 1, pIn) * (1 - collapse * 0.78);
+        el.style.opacity = clamp(pIn) * (1 - collapse);
+        el.style.transform = `translate3d(${p.dx * (1 - collapse) + shake}px, ${yFrom + yCollapse}px, 0) rotate(${p.rot * (1 - collapse)}deg) scale(${scale})`;
+      });
+
+      // Lime core orb implosion -> flash
+      const coreIn = easeInExpo(prog(t, 4.05, 4.55));
+      $('s1-core').style.opacity = coreIn;
+      $('s1-core').style.transform = `scale(${lerp(0.1, 14, coreIn)})`;
+    } else {
+      s1.style.opacity = 0;
+    }
+
+    // ==================== SCENE 2 (4.5 -> 8.5s) ====================
+    const s2 = $('s2');
+    if (t >= 4.4 && t < 8.8) {
+      const s2In = easeOutCubic(prog(t, 4.45, 4.85));
+      const s2Out = easeInOutCubic(prog(t, 8.2, 8.65));
+      s2.style.opacity = s2In * (1 - s2Out);
+      s2.style.transform = `translateY(${-s2Out * 48}px)`;
+
+      // Shockwave rings
+      const r1 = easeOutExpo(prog(t, 4.65, 6.2));
+      $('s2-ring-1').style.opacity = (1 - r1) * 0.7;
+      $('s2-ring-1').style.transform = `scale(${lerp(0.4, 3.2, r1)})`;
+
+      const r2 = easeOutExpo(prog(t, 5.05, 6.8));
+      $('s2-ring-2').style.opacity = (1 - r2) * 0.45;
+      $('s2-ring-2').style.transform = `scale(${lerp(0.4, 3.8, r2)})`;
+
+      const bIn = easeOutBack(prog(t, 4.6, 5.35));
+      const floatY = Math.sin((t - 4.6) * 2.5) * 4;
+      $('s2-badge').style.opacity = clamp(bIn);
+      $('s2-badge').style.transform = `translateY(${lerp(30, 0, bIn) + floatY}px) scale(${lerp(0.5, 1, bIn)})`;
+
+      const lIn = easeOutExpo(prog(t, 5.1, 5.85));
+      $('s2-logo-wrap').style.opacity = lIn;
+      $('s2-logo-wrap').style.transform = `translateY(${lerp(28, 0, lIn)}px)`;
+
+      const hlIn = easeOutExpo(prog(t, 5.6, 6.45));
+      $('s2-headline').style.opacity = hlIn;
+      $('s2-headline').style.transform = `translateY(${lerp(30, 0, hlIn)}px)`;
+
+      const tgIn = easeOutExpo(prog(t, 6.2, 7.0));
+      $('s2-tags').style.opacity = tgIn;
+      $('s2-tags').style.transform = `translateY(${lerp(24, 0, tgIn)}px)`;
+    } else {
+      s2.style.opacity = 0;
+    }
+
+    // ==================== SCENE 3 (8.5 -> 14.2s) ====================
+    const s3 = $('s3');
+    if (t >= 8.3 && t < 14.5) {
+      const s3In = easeOutCubic(prog(t, 8.35, 8.85));
+      const s3Out = easeInOutCubic(prog(t, 13.85, 14.35));
+      s3.style.opacity = s3In * (1 - s3Out);
+
+      const h3 = easeOutExpo(prog(t, 8.5, 9.25));
+      $('s3-header').style.opacity = h3;
+      $('s3-header').style.transform = `translateY(${lerp(30, 0, h3)}px)`;
+
+      // 3D tablet glide in & gentle pan
+      const tabIn = easeOutExpo(prog(t, 8.7, 9.7));
+      const rotY = lerp(-14, 0, tabIn) + Math.sin((t - 9.7) * 0.9) * 1.8;
+      const rotX = lerp(10, 2, tabIn);
+      const tabY = lerp(70, 0, tabIn) - s3Out * 40;
+      $('s3-tablet').style.transform = `translateY(${tabY}px) rotateY(${rotY}deg) rotateX(${rotX}deg) scale(${lerp(0.88, 1, tabIn)})`;
+
+      // Subtle Ken Burns zoom on dashboard
+      const zoomDash = lerp(1.0, 1.07, prog(t, 9.2, 11.6));
+      $('s3-img-dash').style.transform = `scale(${zoomDash})`;
+
+      // Wipe transition to finance.png at 11.4s -> 12.1s
+      const wipe = easeInOutCubic(prog(t, 11.4, 12.1));
+      const wipePct = (1 - wipe) * 100;
+      $('s3-img-finance').style.clipPath = `inset(0 0 0 ${wipePct}%)`;
+      const zoomFin = lerp(1.04, 1.0, prog(t, 11.8, 14.0));
+      $('s3-img-finance').style.transform = `scale(${zoomFin})`;
+
+      const line = $('s3-wipe-line');
+      line.style.left = `${wipePct}%`;
+      line.style.opacity = (wipe > 0.02 && wipe < 0.98) ? 1 : 0;
+
+      // Update eyebrow text cleanly when finance wipes in
+      if (t >= 11.7) {
+        $('s3-eyebrow').textContent = 'FINANCES & COMPTE DE RÉSULTAT';
+      } else {
+        $('s3-eyebrow').textContent = 'TABLEAU DE BORD CONSOLIDÉ';
+      }
+
+      // Feature cards below
+      const c1 = easeOutExpo(prog(t, 9.4, 10.15));
+      $('s3-card-1').style.opacity = c1;
+      $('s3-card-1').style.transform = `translateY(${lerp(30, 0, c1)}px)`;
+
+      const c2 = easeOutExpo(prog(t, 10.0, 10.75));
+      $('s3-card-2').style.opacity = c2;
+      $('s3-card-2').style.transform = `translateY(${lerp(30, 0, c2)}px)`;
+    } else {
+      s3.style.opacity = 0;
+    }
+
+    // ==================== SCENE 4 (14.2 -> 19.8s) ====================
+    const s4 = $('s4');
+    if (t >= 14.0 && t < 20.1) {
+      const s4In = easeOutCubic(prog(t, 14.05, 14.55));
+      const s4Out = easeInOutCubic(prog(t, 19.5, 19.95));
+      s4.style.opacity = s4In * (1 - s4Out);
+
+      const h4 = easeOutExpo(prog(t, 14.2, 14.95));
+      $('s4-header').style.opacity = h4;
+      $('s4-header').style.transform = `translateY(${lerp(28, 0, h4)}px)`;
+
+      // iPhone slides up smoothly
+      const phIn = easeOutExpo(prog(t, 14.3, 15.2));
+      $('s4-iphone').style.transform = `translateY(${lerp(120, 0, phIn) - s4Out * 60}px) scale(${lerp(0.9, 1, phIn)})`;
+
+      // Splash burst inside iPhone (14.8s -> 15.7s)
+      const burst = easeInExpo(prog(t, 15.05, 15.75));
+      const iconPulse = 1 + Math.sin(prog(t, 14.3, 15.05) * Math.PI) * 0.14;
+      $('s4-splash').style.opacity = 1 - burst;
+      $('s4-splash-icon').style.transform = `scale(${burst > 0 ? lerp(1, 6.5, burst) : iconPulse})`;
+
+      // Smooth vertical scroll of real Operix mobile interface (15.8s -> 19.3s)
+      const scrollP = easeInOutCubic(prog(t, 15.8, 19.3));
+      // Image width = 256px inside screen; aspect ratio makes height ~1350px -> scroll down ~780px
+      $('s4-mobile-img').style.transform = `translateY(${-scrollP * 680}px)`;
+
+      // 3 floating kinetic pills
+      const f1 = easeOutBack(prog(t, 15.9, 16.5));
+      $('s4-p1').style.opacity = clamp(f1);
+      $('s4-p1').style.transform = `translateX(${lerp(-60, 0, f1)}px) scale(${lerp(0.85, 1, f1)})`;
+
+      const f2 = easeOutBack(prog(t, 16.8, 17.4));
+      $('s4-p2').style.opacity = clamp(f2);
+      $('s4-p2').style.transform = `translateX(${lerp(60, 0, f2)}px) scale(${lerp(0.85, 1, f2)})`;
+
+      const f3 = easeOutBack(prog(t, 17.7, 18.3));
+      $('s4-p3').style.opacity = clamp(f3);
+      $('s4-p3').style.transform = `translateX(${lerp(-60, 0, f3)}px) scale(${lerp(0.85, 1, f3)})`;
+    } else {
+      s4.style.opacity = 0;
+    }
+
+    // ==================== SCENE 5 (19.8 -> 24.5s) ====================
+    const s5 = $('s5');
+    if (t >= 19.6 && t < 24.8) {
+      const s5In = easeOutCubic(prog(t, 19.65, 20.1));
+      const s5Out = easeInOutCubic(prog(t, 24.2, 24.65));
+      s5.style.opacity = s5In * (1 - s5Out);
+
+      const h5 = easeOutExpo(prog(t, 19.8, 20.5));
+      $('s5-header').style.opacity = h5;
+      $('s5-header').style.transform = `translateY(${lerp(28, 0, h5)}px)`;
+
+      const p1 = easeOutExpo(prog(t, 20.2, 20.85));
+      $('plan-1').style.opacity = p1;
+      $('plan-1').style.transform = `translateY(${lerp(36, 0, p1)}px)`;
+
+      const p2 = easeOutBack(prog(t, 20.6, 21.35));
+      $('plan-2').style.opacity = clamp(p2);
+      $('plan-2').style.transform = `translateY(${lerp(42, 0, p2)}px) scale(${lerp(0.92, 1.02, p2)})`;
+
+      const p3 = easeOutExpo(prog(t, 21.05, 21.7));
+      $('plan-3').style.opacity = p3;
+      $('plan-3').style.transform = `translateY(${lerp(36, 0, p3)}px)`;
+
+      const tr = easeOutBack(prog(t, 21.8, 22.5));
+      const pulse = t > 22.5 ? 1 + Math.sin((t - 22.5) * 5) * 0.018 : 1;
+      $('s5-trial').style.opacity = clamp(tr);
+      $('s5-trial').style.transform = `translateY(${lerp(45, 0, tr)}px) scale(${lerp(0.88, 1, tr) * pulse})`;
+    } else {
+      s5.style.opacity = 0;
+    }
+
+    // ==================== SCENE 6 (24.5 -> 28.0s) ====================
+    const s6 = $('s6');
+    if (t >= 24.3) {
+      const s6In = easeOutCubic(prog(t, 24.35, 24.85));
+      s6.style.opacity = s6In;
+
+      // Ambient concentric radar pulses
+      const rp1 = ((t - 24.3) * 0.55) % 1;
+      $('s6-r1').style.transform = `scale(${lerp(0.5, 2.5, rp1)})`;
+      $('s6-r1').style.opacity = (1 - rp1) * 0.45;
+
+      const rp2 = (((t - 24.3) * 0.55) + 0.5) % 1;
+      $('s6-r2').style.transform = `scale(${lerp(0.5, 2.5, rp2)})`;
+      $('s6-r2').style.opacity = (1 - rp2) * 0.45;
+
+      const l6 = easeOutBack(prog(t, 24.55, 25.25));
+      $('s6-logo').style.opacity = clamp(l6);
+      $('s6-logo').style.transform = `scale(${lerp(0.75, 1, l6)})`;
+
+      const t6 = easeOutExpo(prog(t, 24.85, 25.55));
+      $('s6-title').style.opacity = t6;
+      $('s6-title').style.transform = `translateY(${lerp(28, 0, t6)}px)`;
+
+      const sub6 = easeOutExpo(prog(t, 25.15, 25.8));
+      $('s6-sub').style.opacity = sub6;
+      $('s6-sub').style.transform = `translateY(${lerp(20, 0, sub6)}px)`;
+
+      const cta6 = easeOutBack(prog(t, 25.45, 26.1));
+      const ctaPulse = t > 26.1 ? 1 + Math.sin((t - 26.1) * 6) * 0.025 : 1;
+      $('s6-cta').style.opacity = clamp(cta6);
+      $('s6-cta').style.transform = `scale(${lerp(0.82, 1, cta6) * ctaPulse})`;
+
+      const wa6 = easeOutExpo(prog(t, 25.85, 26.45));
+      $('s6-wa').style.opacity = wa6;
+      $('s6-wa').style.transform = `translateY(${lerp(18, 0, wa6)}px)`;
+    } else {
+      s6.style.opacity = 0;
+    }
+  };
+
+  // Render frame 0 initially
+  window.renderFrame(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Operix — Vidéo Publicitaire 9:16</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, #073D31 0%, #050507 60%);
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px 40px;
+    gap: 20px;
+  }
+  .header {
+    text-align: center;
+    max-width: 440px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(195, 250, 107, 0.14);
+    border: 1px solid rgba(195, 250, 107, 0.35);
+    color: #C3FA6B;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.72);
+  }
+  .phone-frame {
+    width: min(360px, 92vw);
+    aspect-ratio: 9 / 16;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #000;
+    border: 2px solid rgba(195, 250, 107, 0.28);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  }
+  video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    background: #000;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary {
+    background: #C3FA6B;
+    color: #032B22;
+    box-shadow: 0 12px 30px rgba(195, 250, 107, 0.3);
+  }
+  .btn-secondary {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .meta {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.55);
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="badge">Motion Design · 9:16 HD</div>
+    <h1>Operix — Vidéo Publicitaire</h1>
+    <p>1080×1920 · 30 ips · 28 secondes · Audio AAC stéréo</p>
+  </div>
+
+  <div class="phone-frame">
+    <video id="vid" controls playsinline preload="metadata" poster="contact-sheet.png">
+      <source src="operix-pub-9x16.mp4" type="video/mp4" />
+      Votre navigateur ne supporte pas la lecture vidéo MP4.
+    </video>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="operix-pub-9x16.mp4" download="operix-pub-9x16.mp4">
+      ⬇ Télécharger la vidéo (.mp4)
+    </a>
+    <a class="btn btn-secondary" href="contact-sheet.png" download="operix-pub-apercu-scenes.png">
+      🖼 Aperçu 6 scènes (.png)
+    </a>
+  </div>
+
+  <div class="meta">Format prêt pour TikTok, Instagram Reels, YouTube Shorts &amp; Statut WhatsApp</div>
+</body>
+</html>

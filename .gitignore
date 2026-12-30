@@ -1,0 +1,4 @@
+output/soundtrack.wav
+output/chunk_*.mp4
+output/concat.txt
+__pycache__/
